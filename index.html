@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azam | Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">AZAM<span>.</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="badge">IT Student &amp; Web Developer • Limuru, Kenya</p>
+      <h1>Building practical software from the ground up.</h1>
+      <p class="hero-text">
+        I'm Azam—focused on clean fundamentals, full-stack web apps, and learning how systems work under the hood.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-tag">HTML • CSS • JS</div>
+          <h3>Weatherly</h3>
+          <p>
+            A multi-page weather dashboard using Open-Meteo API, Leaflet maps, and RainViewer radar with unit conversion and persistent city preferences.
+          </p>
+          <a href="https://github.com/israelkariuki11891-beep/WEATHERLY" target="_blank" rel="noopener noreferrer" class="card-link">
+            GitHub Repo →
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Python • Flask • SQLite</div>
+          <h3>DevTrack</h3>
+          <p>
+            A local browser-based development environment featuring a project dashboard, integrated CodeMirror editor, and built-in PowerShell terminal.
+          </p>
+          <span class="card-link muted">Local Project</span>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Media &amp; Content</div>
+          <h3>Fayran Talks</h3>
+          <p>
+            An upcoming conversational podcast project focused on tech, discipline, and building ambitious ideas in public.
+          </p>
+          <span class="card-link muted">In Production</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Current Stack</h2>
+      <div class="skills-wrap">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Vanilla JavaScript</span>
+        <span class="skill-pill">Python / Flask</span>
+        <span class="skill-pill">SQLite</span>
+        <span class="skill-pill">Git &amp; GitHub CLI</span>
+        <span class="skill-pill">Networking &amp; Security</span>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-box">
+      <h2>Let's Build Something</h2>
+      <p>Have a project idea or want to connect? Drop a message below.</p>
+      <button id="copyEmailBtn" type="button" class="btn btn-primary">Copy Email Address</button>
+      <p id="copyStatus" class="status-msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Azam. Built with HTML, CSS &amp; Vanilla JS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
