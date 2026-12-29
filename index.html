@@ -3,261 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azam — Full-Stack Developer &amp; Systems Builder</title>
+  <title>Azam — Software Developer &amp; Builder</title>
+
+  <!-- Distinctive Typography: Syne + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- TOP UTILITY BAR -->
-  <header class="header">
-    <div class="header-cell brand-cell">
-      <a href="#top" class="brand">AZAM.DEV</a>
-    </div>
-    <div class="header-cell status-cell mono">
-      <span class="pulse-dot"></span>
-      <span>SYSTEMS ONLINE — LIMURU, KE</span>
-      <span class="divider">/</span>
-      <span id="liveTime">--:--:-- EAT</span>
-    </div>
-    <nav class="header-cell nav-cell mono">
-      <a href="#projects">01. WORK</a>
-      <a href="#stack">02. STACK</a>
-      <a href="#contact" class="cta-link">03. CONTACT ↗</a>
+  <!-- Animated Background Grid & Ambient Orbs -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-cyan" aria-hidden="true"></div>
+  <div class="orb orb-violet" aria-hidden="true"></div>
+  <div class="orb orb-amber" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span>AZAM<span class="accent">.DEV</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
     </nav>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main id="top">
-    <!-- BENTO HERO -->
-    <section class="hero-grid">
-      <div class="hero-main">
-        <p class="label mono">FULL-STACK ENGINEER &amp; IT STUDENT</p>
-        <h1>
-          Engineering reliable web apps, local IDEs, and containerized software.
-        </h1>
-        <p class="hero-sub">
-          Focused on practical architecture from the database schema to the browser pixel—built with Python, Flask, Docker, SQL, and modern Vanilla JavaScript.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-solid">Inspect Builds ↓</a>
-          <a href="https://github.com/israelkariuki11891-beep" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile ↗</a>
-        </div>
+    <!-- Hero Section -->
+    <section class="hero reveal">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>BUILDING IN PUBLIC • LIMURU, KE</span>
       </div>
 
-      <div class="hero-side">
-        <div class="stat-box">
-          <span class="mono stat-label">FOCUS</span>
-          <strong class="stat-value">Full-Stack &amp; Tooling</strong>
-          <p>REST APIs, real-time terminals, SQLite/PostgreSQL &amp; Docker workflows.</p>
+      <h1 class="hero-title">
+        I build <span class="gradient-text">bold, functional</span> software from scratch.
+      </h1>
+
+      <p class="hero-subtitle">
+        IT &amp; Computer Science student focused on full-stack web apps, Flask &amp; SQLite tools,
+        containerized workflows with Docker &amp; WSL 2, and clean, expressive interfaces.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          <span>Explore Projects</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/israelkariuki11891-beep"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          <span>GitHub Profile</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Featured Projects</span>
         </div>
-        <div class="stat-box">
-          <span class="mono stat-label">ENVIRONMENT</span>
-          <strong class="stat-value">Windows + WSL 2</strong>
-          <p>Containerized builds with Docker Desktop, Git CLI, and VS Code.</p>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Hands-On Builds</span>
         </div>
-        <div class="stat-box accent-box">
-          <span class="mono stat-label">AVAILABILITY</span>
-          <strong class="stat-value">Open for Select Projects</strong>
-          <p>Custom web apps, dashboards, and internal tools built to ship.</p>
+        <div class="stat-item">
+          <span class="stat-num">Docker + Git</span>
+          <span class="stat-label">Modern Dev Workflow</span>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS WITH INTERACTIVE TABS -->
-    <section id="projects" class="section">
-      <div class="section-bar">
+    <!-- Filterable Projects Section -->
+    <section id="projects" class="section reveal">
+      <div class="section-header">
         <div>
-          <span class="mono label">01 / SELECTED BUILDS</span>
-          <h2>Production &amp; Active Projects</h2>
+          <span class="section-tag">SELECTED WORK</span>
+          <h2 class="section-title">Featured Projects</h2>
         </div>
-        <div class="filter-bar mono" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" type="button">ALL (04)</button>
-          <button class="filter-btn" data-filter="fullstack" type="button">FULL-STACK</button>
-          <button class="filter-btn" data-filter="frontend" type="button">FRONTEND</button>
-          <button class="filter-btn" data-filter="media" type="button">MEDIA</button>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="media">Media</button>
         </div>
       </div>
 
-      <div class="bento-projects" id="projectsGrid">
-        <!-- Project 1 -->
-        <article class="project-card" data-category="fullstack">
-          <div class="card-top mono">
-            <span>PRJ—01</span>
-            <span>FULL-STACK / IDE</span>
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1: DevTrack Studio -->
+        <article class="project-card spotlight-card" data-category="fullstack" data-project="devtrack">
+          <div class="card-top">
+            <span class="project-badge badge-violet">Full-Stack</span>
+            <span class="project-year">2026</span>
           </div>
           <h3>DevTrack Studio</h3>
           <p>
-            Self-hosted browser coding workspace uniting project/task CRUD APIs, authentication, a Monaco code editor, and a live xterm.js PowerShell terminal over Socket.IO.
+            A local-first developer workspace with a Flask &amp; SQLite backend, Monaco code editor,
+            live Socket.IO PowerShell terminal, and email-based password reset flow.
           </p>
-          <div class="card-tags mono">
+          <div class="tag-row">
             <span>Python</span>
             <span>Flask</span>
             <span>SQLite</span>
-            <span>Monaco</span>
-            <span>xterm.js</span>
+            <span>Socket.IO</span>
           </div>
-          <div class="card-footer">
-            <button class="inspect-btn mono" data-project="devtrack" type="button">View Spec Sheet →</button>
-            <a href="https://github.com/israelkariuki11891-beep" target="_blank" rel="noopener noreferrer" class="mono ext-link">GitHub ↗</a>
-          </div>
+          <button class="card-action-btn" data-open-modal="devtrack">
+            View Case Study <span>→</span>
+          </button>
         </article>
 
-        <!-- Project 2 -->
-        <article class="project-card" data-category="fullstack">
-          <div class="card-top mono">
-            <span>PRJ—02</span>
-            <span>DOCKER / CLIENT APP</span>
-          </div>
-          <h3>Dental Clinic Management</h3>
-          <p>
-            Containerized operational web app built for a real dental practice—handling workflows, structured records, and reproducible deployment via Docker Desktop &amp; WSL 2.
-          </p>
-          <div class="card-tags mono">
-            <span>Docker</span>
-            <span>WSL 2</span>
-            <span>Python</span>
-            <span>Database</span>
-          </div>
-          <div class="card-footer">
-            <button class="inspect-btn mono" data-project="dental" type="button">View Spec Sheet →</button>
-            <span class="mono muted-tag">In Development</span>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-card" data-category="frontend">
-          <div class="card-top mono">
-            <span>PRJ—03</span>
-            <span>API / DATA VIZ</span>
+        <!-- Project 2: Weatherly -->
+        <article class="project-card spotlight-card" data-category="frontend" data-project="weatherly">
+          <div class="card-top">
+            <span class="project-badge badge-cyan">Frontend</span>
+            <span class="project-year">2026</span>
           </div>
           <h3>Weatherly</h3>
           <p>
-            Multi-page atmospheric dashboard powered by Open-Meteo, Leaflet.js maps, and RainViewer radar layers with a 24-hour SVG forecast curve and persistent user settings.
+            Multi-page weather telemetry &amp; radar dashboard featuring a 24-hour SVG temperature curve,
+            Esri ArcGIS basemaps, RainViewer live radar, and weather-reactive dark/light themes.
           </p>
-          <div class="card-tags mono">
+          <div class="tag-row">
             <span>HTML5</span>
             <span>CSS3</span>
             <span>Vanilla JS</span>
             <span>Leaflet.js</span>
           </div>
-          <div class="card-footer">
-            <button class="inspect-btn mono" data-project="weatherly" type="button">View Spec Sheet →</button>
-            <a href="https://github.com/israelkariuki11891-beep/WEATHERLY" target="_blank" rel="noopener noreferrer" class="mono ext-link">Repo ↗</a>
-          </div>
+          <button class="card-action-btn" data-open-modal="weatherly">
+            View Case Study <span>→</span>
+          </button>
         </article>
 
-        <!-- Project 4 -->
-        <article class="project-card" data-category="media">
-          <div class="card-top mono">
-            <span>PRJ—04</span>
-            <span>BRAND / CONTENT</span>
+        <!-- Project 3: Dental Clinic Management -->
+        <article class="project-card spotlight-card" data-category="fullstack" data-project="dental">
+          <div class="card-top">
+            <span class="project-badge badge-amber">Full-Stack</span>
+            <span class="project-year">In Progress</span>
+          </div>
+          <h3>Dental Clinic Manager</h3>
+          <p>
+            Containerized clinic management web app built for a real dental practice using Docker
+            and WSL 2 to streamline patient workflows and appointment tracking.
+          </p>
+          <div class="tag-row">
+            <span>Docker</span>
+            <span>WSL 2</span>
+            <span>Web App</span>
+            <span>Git</span>
+          </div>
+          <button class="card-action-btn" data-open-modal="dental">
+            View Case Study <span>→</span>
+          </button>
+        </article>
+
+        <!-- Project 4: Fayran Talks -->
+        <article class="project-card spotlight-card" data-category="media" data-project="fayran">
+          <div class="card-top">
+            <span class="project-badge badge-pink">Media</span>
+            <span class="project-year">2026</span>
           </div>
           <h3>Fayran Talks</h3>
           <p>
-            Long-form podcast venture dissecting technology, self-discipline, and building ambitious products—validated with teaser clips and structured distribution.
+            A collaborative podcast &amp; short-form video concept featuring recorded conversations,
+            teaser edits, and AI-assisted visual content for social platforms.
           </p>
-          <div class="card-tags mono">
-            <span>Strategy</span>
-            <span>Production</span>
-            <span>Distribution</span>
+          <div class="tag-row">
+            <span>Podcast</span>
+            <span>Short-Form Video</span>
+            <span>AI Media</span>
           </div>
-          <div class="card-footer">
-            <button class="inspect-btn mono" data-project="fayran" type="button">View Spec Sheet →</button>
-            <span class="mono muted-tag">Production</span>
-          </div>
+          <button class="card-action-btn" data-open-modal="fayran">
+            View Case Study <span>→</span>
+          </button>
         </article>
       </div>
     </section>
 
-    <!-- TECHNICAL MATRIX -->
-    <section id="stack" class="section">
-      <div class="section-bar">
+    <!-- Skills / Tech Stack Section -->
+    <section id="skills" class="section reveal">
+      <div class="section-header">
         <div>
-          <span class="mono label">02 / CAPABILITIES</span>
-          <h2>Technical Matrix</h2>
+          <span class="section-tag">CAPABILITIES</span>
+          <h2 class="section-title">Tech Stack &amp; Tools</h2>
         </div>
       </div>
 
-      <div class="matrix-grid">
-        <div class="matrix-col">
-          <span class="mono matrix-num">A1</span>
+      <div class="skills-grid">
+        <div class="skill-card spotlight-card">
+          <div class="skill-icon icon-cyan">&lt;/&gt;</div>
           <h3>Frontend &amp; UI</h3>
-          <ul>
-            <li>Semantic HTML5 &amp; Responsive CSS Grid</li>
-            <li>Vanilla JavaScript (ES6+, Fetch API)</li>
-            <li>Monaco Editor &amp; xterm.js integration</li>
-            <li>Leaflet.js maps &amp; custom SVG charts</li>
-          </ul>
+          <p>HTML5, CSS3, Vanilla JavaScript, responsive Bento layouts, interactive SVGs, and custom themes.</p>
         </div>
 
-        <div class="matrix-col">
-          <span class="mono matrix-num">B2</span>
+        <div class="skill-card spotlight-card">
+          <div class="skill-icon icon-violet">{ }</div>
           <h3>Backend &amp; Data</h3>
-          <ul>
-            <li>Python &amp; Flask REST APIs</li>
-            <li>Flask-SocketIO real-time terminals</li>
-            <li>SQLite schema design &amp; PostgreSQL</li>
-            <li>Authentication &amp; session workflows</li>
-          </ul>
+          <p>Python, Flask, RESTful APIs, SQLite databases, authentication flows, and SMTP email integration.</p>
         </div>
 
-        <div class="matrix-col">
-          <span class="mono matrix-num">C3</span>
-          <h3>Infra &amp; Workflow</h3>
-          <ul>
-            <li>Docker Desktop &amp; containerized apps</li>
-            <li>WSL 2 &amp; PowerShell scripting</li>
-            <li>Git branching, diffs &amp; GitHub CLI</li>
-            <li>InfoSec, networking &amp; debugging fundamentals</li>
-          </ul>
+        <div class="skill-card spotlight-card">
+          <div class="skill-icon icon-amber">$_</div>
+          <h3>DevOps &amp; Environment</h3>
+          <p>Git, GitHub, Docker Desktop, WSL 2, PowerShell, VS Code, and Obsidian workflow automation.</p>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact-section">
-      <div class="contact-left">
-        <span class="mono label">03 / DIRECT LINE</span>
-        <h2>Have a real problem worth solving?</h2>
-        <p>Available for web builds, custom internal tools, and technical collaborations.</p>
+    <!-- About Section -->
+    <section id="about" class="section reveal">
+      <div class="about-card spotlight-card">
+        <span class="section-tag">ABOUT ME</span>
+        <h2 class="section-title">Engineering through iteration.</h2>
+        <p class="about-copy">
+          I'm Azam—an IT &amp; Computer Science student who learns best by building real, working software.
+          I value strong fundamentals, honest feedback, clean code structure, and interfaces that
+          actually stand out instead of looking like every generic template on the internet.
+        </p>
+        <p class="about-copy">
+          When I'm not shipping web apps or debugging terminal workflows, I'm training calisthenics,
+          picking up new Kikuyu phrases daily, and keeping a strict discipline system in Obsidian.
+        </p>
       </div>
-      <div class="contact-right">
-        <button id="copyEmailBtn" class="btn btn-solid" type="button">Copy Email Address</button>
-        <a href="https://github.com/israelkariuki11891-beep" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Inspect GitHub ↗</a>
-        <p id="copyFeedback" class="mono feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section reveal">
+      <div class="contact-card">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">Let's build something <span class="gradient-text">sharp</span>.</h2>
+        <p class="contact-copy">
+          Check out my repositories on GitHub or reach out to collaborate on web apps, tooling, or creative tech projects.
+        </p>
+        <div class="hero-actions center-actions">
+          <a
+            href="https://github.com/israelkariuki11891-beep"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            View GitHub →
+          </a>
+          <a
+            href="https://github.com/israelkariuki11891-beep/WEATHERLY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            Weatherly Repo
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer mono">
-    <span>© <span id="year"></span> AZAM</span>
-    <span>BUILT WITH HTML / CSS / VANILLA JS</span>
+  <footer class="footer">
+    <p>© 2026 Azam • Built with HTML, CSS &amp; Vanilla JavaScript</p>
   </footer>
 
-  <!-- MODAL SPEC SHEET -->
-  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head mono">
-        <span id="modalCode">SPEC SHEET</span>
-        <button id="modalClose" class="close-btn" type="button" aria-label="Close spec sheet">CLOSE [ESC]</button>
+  <!-- Interactive Case-Study Modal -->
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <span class="project-badge" id="modalBadge">Project</span>
+      <h2 id="modalTitle">Project Title</h2>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-section">
+        <h4>Key Highlights</h4>
+        <ul id="modalHighlights"></ul>
       </div>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc" class="modal-desc"></p>
-      <div class="modal-grid">
-        <div>
-          <span class="mono label">CHALLENGE</span>
-          <p id="modalProblem"></p>
-        </div>
-        <div>
-          <span class="mono label">ARCHITECTURE</span>
-          <p id="modalArch"></p>
-        </div>
+
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div class="tag-row" id="modalTags"></div>
       </div>
-      <div class="modal-stack mono" id="modalStack"></div>
-      <div class="modal-actions">
-        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Open GitHub ↗</a>
-      </div>
+
+      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 

@@ -1,137 +1,231 @@
-const SPECS = {
+/* =========================================
+   1. Project Case-Study Data
+   ========================================= */
+const PROJECTS = {
   devtrack: {
-    code: 'PRJ—01 / FULL-STACK IDE',
-    title: 'DevTrack Studio',
-    desc: 'Browser-based project management and coding workspace built to keep code, tasks, and terminal output in one local environment.',
-    problem: 'Switching constantly between a task tracker, editor, and shell fragments focus during fast solo builds.',
-    arch: 'Python/Flask backend with SQLite persistence (devtrack.db), authentication endpoints, Monaco Editor for file editing, and xterm.js connected to a live PowerShell session via Socket.IO.',
-    stack: ['Python', 'Flask', 'SQLite', 'Monaco Editor', 'xterm.js', 'Socket.IO'],
-    link: 'https://github.com/israelkariuki11891-beep',
-    linkText: 'Open GitHub ↗'
-  },
-  dental: {
-    code: 'PRJ—02 / DOCKERIZED CLIENT APP',
-    title: 'Dental Clinic Management',
-    desc: 'A containerized management system developed for a real dental practice with reproducible local and server deployment.',
-    problem: 'Small clinics rely on disconnected spreadsheets or manual logs that break down as patient volume grows.',
-    arch: 'Containerized using Docker Desktop and WSL 2 on Windows for clean environment parity across development and deployment.',
-    stack: ['Docker', 'WSL 2', 'Python', 'SQL', 'Web UI'],
-    link: 'https://github.com/israelkariuki11891-beep',
-    linkText: 'Open GitHub ↗'
+    title: "DevTrack Studio",
+    badge: "Full-Stack",
+    badgeClass: "badge-violet",
+    summary:
+      "A local-first developer workspace built to manage projects, edit source code, and run live terminal commands from a single browser-based studio.",
+    highlights: [
+      "Flask + SQLite backend managing user authentication, projects, and file schemas.",
+      "Integrated Monaco Editor for in-browser code editing with multi-theme support.",
+      "Standalone live PowerShell terminal powered by Socket.IO.",
+      "Working SMTP email-based password reset flow with token validation.",
+    ],
+    tags: ["Python", "Flask", "SQLite", "Monaco Editor", "Socket.IO", "Git"],
+    links: [
+      {
+        label: "View on GitHub →",
+        url: "https://github.com/israelkariuki11891-beep",
+        primary: true,
+      },
+    ],
   },
   weatherly: {
-    code: 'PRJ—03 / DATA & MAPPING',
-    title: 'Weatherly',
-    desc: 'Interactive multi-page weather dashboard featuring live radar layers, unit switching, and custom forecast visuals.',
-    problem: 'Single-page weather clones often crowd every metric together and depend on fragile API keys.',
-    arch: 'Multi-page Vanilla JS architecture consuming Open-Meteo API, Leaflet.js with OpenStreetMap/Esri tiles, RainViewer radar, and localStorage city persistence.',
-    stack: ['HTML5', 'CSS3', 'Vanilla JS', 'Open-Meteo', 'Leaflet.js', 'RainViewer'],
-    link: 'https://github.com/israelkariuki11891-beep/WEATHERLY',
-    linkText: 'Inspect Weatherly Repo ↗'
+    title: "Weatherly",
+    badge: "Frontend",
+    badgeClass: "badge-cyan",
+    summary:
+      "A zero-build, multi-page weather telemetry and live precipitation radar dashboard powered entirely by keyless public APIs.",
+    highlights: [
+      "Four-view SPA with hash routing: Dashboard, Current & Hourly, 7-Day Forecast, and Live Radar Map.",
+      "24-hour cubic-bezier SVG temperature curve overlaid with precipitation probability bars.",
+      "Leaflet.js map with Esri ArcGIS dark/light basemaps and RainViewer live radar (maxNativeZoom: 7).",
+      "Dynamic weather-reactive ambient backgrounds, °C/°F unit persistence, and browser geolocation.",
+    ],
+    tags: ["HTML5", "CSS3", "Vanilla JS", "Leaflet.js", "Open-Meteo", "RainViewer"],
+    links: [
+      {
+        label: "Weatherly Repo →",
+        url: "https://github.com/israelkariuki11891-beep/WEATHERLY",
+        primary: true,
+      },
+    ],
+  },
+  dental: {
+    title: "Dental Clinic Manager",
+    badge: "Full-Stack",
+    badgeClass: "badge-amber",
+    summary:
+      "A containerized clinic management web application designed for a real dental practice to organize patient records, schedules, and daily operations.",
+    highlights: [
+      "Containerized development and runtime workflow using Docker Desktop and WSL 2.",
+      "Structured around real-world clinic needs for simple, reliable daily operations.",
+      "Iterative version-controlled builds tracked in Git and VS Code.",
+    ],
+    tags: ["Docker", "WSL 2", "Web App", "Git", "VS Code"],
+    links: [
+      {
+        label: "View GitHub Profile →",
+        url: "https://github.com/israelkariuki11891-beep",
+        primary: false,
+      },
+    ],
   },
   fayran: {
-    code: 'PRJ—04 / MEDIA VENTURE',
-    title: 'Fayran Talks',
-    desc: 'Conversational podcast initiative covering technology, discipline, and building practical products in public.',
-    problem: 'Technical skill alone stays unseen without a consistent channel for storytelling and audience trust.',
-    arch: 'Recorded multi-angle conversations trimmed into short-form teasers to validate audience interest prior to full-season release.',
-    stack: ['Brand Strategy', 'Video Direction', 'Distribution'],
-    link: 'https://github.com/israelkariuki11891-beep',
-    linkText: 'Connect via GitHub ↗'
-  }
+    title: "Fayran Talks",
+    badge: "Media",
+    badgeClass: "badge-pink",
+    summary:
+      "A collaborative podcast and short-form video concept built around candid recorded conversations, sharp teasers, and AI-assisted visuals.",
+    highlights: [
+      "Recorded episode concepts under Fayran Show / Fayran Talks.",
+      "Short-form teaser clips formatted for TikTok and Instagram reach.",
+      "Experimentation with AI-generated video and visual storytelling workflows.",
+    ],
+    tags: ["Podcast", "Short-Form Video", "AI Media", "Content Production"],
+    links: [],
+  },
 };
 
-// Live East Africa Time clock
-const liveTimeEl = document.getElementById('liveTime');
-function tickClock() {
-  const now = new Date();
-  liveTimeEl.textContent = now.toLocaleTimeString('en-KE', {
-    timeZone: 'Africa/Nairobi',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  }) + ' EAT';
+/* =========================================
+   2. DOM References
+   ========================================= */
+const dom = {
+  mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+  navLinks: document.querySelector(".nav-links"),
+  filterButtons: document.querySelectorAll(".filter-btn"),
+  projectCards: document.querySelectorAll(".project-card"),
+  openModalButtons: document.querySelectorAll("[data-open-modal]"),
+  spotlightCards: document.querySelectorAll(".spotlight-card"),
+  revealSections: document.querySelectorAll(".reveal"),
+
+  modal: document.getElementById("projectModal"),
+  modalClose: document.getElementById("modalClose"),
+  modalBadge: document.getElementById("modalBadge"),
+  modalTitle: document.getElementById("modalTitle"),
+  modalSummary: document.getElementById("modalSummary"),
+  modalHighlights: document.getElementById("modalHighlights"),
+  modalTags: document.getElementById("modalTags"),
+  modalActions: document.getElementById("modalActions"),
+};
+
+/* =========================================
+   3. Mobile Menu Toggle
+   ========================================= */
+if (dom.mobileMenuBtn && dom.navLinks) {
+  dom.mobileMenuBtn.addEventListener("click", () => {
+    dom.navLinks.classList.toggle("open");
+  });
+
+  dom.navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      dom.navLinks.classList.remove("open");
+    });
+  });
 }
-tickClock();
-setInterval(tickClock, 1000);
 
-// Year
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Category Filter
-const filterBtns = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
+/* =========================================
+   4. Project Filter Tabs
+   ========================================= */
+dom.filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
     const filter = btn.dataset.filter;
 
-    cards.forEach((card) => {
-      const visible = filter === 'all' || card.dataset.category === filter;
-      card.style.display = visible ? 'flex' : 'none';
+    dom.filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    dom.projectCards.forEach((card) => {
+      const matches = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("hidden-card", !matches);
     });
   });
 });
 
-// Modal Spec Sheet
-const overlay = document.getElementById('modalOverlay');
-const closeBtn = document.getElementById('modalClose');
+/* =========================================
+   5. Interactive Case-Study Modal
+   ========================================= */
+function openProjectModal(projectKey) {
+  const project = PROJECTS[projectKey];
+  if (!project) return;
 
-function openSpec(key) {
-  const data = SPECS[key];
-  if (!data) return;
+  dom.modalBadge.textContent = project.badge;
+  dom.modalBadge.className = `project-badge ${project.badgeClass}`;
+  dom.modalTitle.textContent = project.title;
+  dom.modalSummary.textContent = project.summary;
 
-  document.getElementById('modalCode').textContent = data.code;
-  document.getElementById('modalTitle').textContent = data.title;
-  document.getElementById('modalDesc').textContent = data.desc;
-  document.getElementById('modalProblem').textContent = data.problem;
-  document.getElementById('modalArch').textContent = data.arch;
-
-  const stackWrap = document.getElementById('modalStack');
-  stackWrap.innerHTML = '';
-  data.stack.forEach((item) => {
-    const tag = document.createElement('span');
-    tag.textContent = item;
-    stackWrap.appendChild(tag);
+  dom.modalHighlights.innerHTML = "";
+  project.highlights.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    dom.modalHighlights.appendChild(li);
   });
 
-  const linkEl = document.getElementById('modalLink');
-  linkEl.href = data.link;
-  linkEl.textContent = data.linkText;
+  dom.modalTags.innerHTML = "";
+  project.tags.forEach((tag) => {
+    const span = document.createElement("span");
+    span.textContent = tag;
+    dom.modalTags.appendChild(span);
+  });
 
-  overlay.classList.add('open');
-  overlay.setAttribute('aria-hidden', 'false');
+  dom.modalActions.innerHTML = "";
+  project.links.forEach((link) => {
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = link.primary ? "btn-primary" : "btn-secondary";
+    a.textContent = link.label;
+    dom.modalActions.appendChild(a);
+  });
+
+  dom.modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
 }
 
-function closeSpec() {
-  overlay.classList.remove('open');
-  overlay.setAttribute('aria-hidden', 'true');
+function closeProjectModal() {
+  dom.modal.classList.add("hidden");
+  document.body.style.overflow = "";
 }
 
-document.querySelectorAll('.inspect-btn').forEach((btn) => {
-  btn.addEventListener('click', () => openSpec(btn.dataset.project));
+dom.openModalButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openProjectModal(btn.dataset.openModal);
+  });
 });
 
-closeBtn.addEventListener('click', closeSpec);
-overlay.addEventListener('click', (e) => {
-  if (e.target === overlay) closeSpec();
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeSpec();
+dom.modalClose.addEventListener("click", closeProjectModal);
+
+dom.modal.addEventListener("click", (e) => {
+  if (e.target === dom.modal) closeProjectModal();
 });
 
-// Copy Email
-const copyBtn = document.getElementById('copyEmailBtn');
-const feedback = document.getElementById('copyFeedback');
-copyBtn.addEventListener('click', async () => {
-  const email = 'azam@example.com'; // Replace with your actual email
-  try {
-    await navigator.clipboard.writeText(email);
-    feedback.textContent = `COPIED → ${email}`;
-  } catch {
-    feedback.textContent = `EMAIL → ${email}`;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !dom.modal.classList.contains("hidden")) {
+    closeProjectModal();
   }
 });
+
+/* =========================================
+   6. Spotlight Mouse Tracking
+   ========================================= */
+dom.spotlightCards.forEach((card) => {
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  });
+});
+
+/* =========================================
+   7. Scroll Reveal Animations
+   ========================================= */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  dom.revealSections.forEach((section) => observer.observe(section));
+} else {
+  dom.revealSections.forEach((section) => section.classList.add("visible"));
+}
