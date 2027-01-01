@@ -1,231 +1,164 @@
-/* =========================================
-   1. Project Case-Study Data
-   ========================================= */
-const PROJECTS = {
+const FLOW_DATA = [
+  { endpoint: 'POST /api/workspace/file', status: '200 OK' },
+  { endpoint: 'POST /api/auth/reset', status: '202 ACCEPTED' },
+  { endpoint: 'GET /api/projects', status: '200 OK' },
+  { endpoint: 'WS /terminal/stream', status: '101 SWITCHING' }
+];
+
+const CASES = {
   devtrack: {
-    title: "DevTrack Studio",
-    badge: "Full-Stack",
-    badgeClass: "badge-violet",
-    summary:
-      "A local-first developer workspace built to manage projects, edit source code, and run live terminal commands from a single browser-based studio.",
+    badge: 'Desktop & Browser IDE',
+    title: 'DevTrack Studio',
+    summary: 'Self-hosted Python, Flask, Socket.IO, and pywebview development environment combining project tracking, code editing, and a live PowerShell terminal.',
     highlights: [
-      "Flask + SQLite backend managing user authentication, projects, and file schemas.",
-      "Integrated Monaco Editor for in-browser code editing with multi-theme support.",
-      "Standalone live PowerShell terminal powered by Socket.IO.",
-      "Working SMTP email-based password reset flow with token validation.",
+      'Integrated Monaco code editor with clean workspace path resolution.',
+      'Real-time PowerShell terminal streaming over Flask-SocketIO and xterm.js.',
+      'SQLite persistence (devtrack.db) with SMTP email password-reset flows.'
     ],
-    tags: ["Python", "Flask", "SQLite", "Monaco Editor", "Socket.IO", "Git"],
-    links: [
-      {
-        label: "View on GitHub →",
-        url: "https://github.com/israelkariuki11891-beep",
-        primary: true,
-      },
-    ],
-  },
-  weatherly: {
-    title: "Weatherly",
-    badge: "Frontend",
-    badgeClass: "badge-cyan",
-    summary:
-      "A zero-build, multi-page weather telemetry and live precipitation radar dashboard powered entirely by keyless public APIs.",
-    highlights: [
-      "Four-view SPA with hash routing: Dashboard, Current & Hourly, 7-Day Forecast, and Live Radar Map.",
-      "24-hour cubic-bezier SVG temperature curve overlaid with precipitation probability bars.",
-      "Leaflet.js map with Esri ArcGIS dark/light basemaps and RainViewer live radar (maxNativeZoom: 7).",
-      "Dynamic weather-reactive ambient backgrounds, °C/°F unit persistence, and browser geolocation.",
-    ],
-    tags: ["HTML5", "CSS3", "Vanilla JS", "Leaflet.js", "Open-Meteo", "RainViewer"],
-    links: [
-      {
-        label: "Weatherly Repo →",
-        url: "https://github.com/israelkariuki11891-beep/WEATHERLY",
-        primary: true,
-      },
-    ],
+    tags: ['Python', 'Flask', 'Flask-SocketIO', 'SQLite', 'pywebview', 'Monaco'],
+    link: 'https://github.com/israelkariuki11891-beep'
   },
   dental: {
-    title: "Dental Clinic Manager",
-    badge: "Full-Stack",
-    badgeClass: "badge-amber",
-    summary:
-      "A containerized clinic management web application designed for a real dental practice to organize patient records, schedules, and daily operations.",
+    badge: 'Docker + PostgreSQL',
+    title: 'Dental Clinic App',
+    summary: 'Containerized operational web application for a real dental practice, backed by PostgreSQL with persistent pgdata volumes.',
     highlights: [
-      "Containerized development and runtime workflow using Docker Desktop and WSL 2.",
-      "Structured around real-world clinic needs for simple, reliable daily operations.",
-      "Iterative version-controlled builds tracked in Git and VS Code.",
+      'Multi-container Docker Compose setup running on Windows + WSL 2.',
+      'PostgreSQL (postgres:16-alpine) configured with persistent volume storage.',
+      'Structured for phased rollout from backend schema to patient UI.'
     ],
-    tags: ["Docker", "WSL 2", "Web App", "Git", "VS Code"],
-    links: [
-      {
-        label: "View GitHub Profile →",
-        url: "https://github.com/israelkariuki11891-beep",
-        primary: false,
-      },
-    ],
+    tags: ['Docker', 'Docker Compose', 'PostgreSQL', 'WSL 2', 'Python'],
+    link: 'https://github.com/israelkariuki11891-beep'
   },
-  fayran: {
-    title: "Fayran Talks",
-    badge: "Media",
-    badgeClass: "badge-pink",
-    summary:
-      "A collaborative podcast and short-form video concept built around candid recorded conversations, sharp teasers, and AI-assisted visuals.",
+  weatherly: {
+    badge: 'Live on GitHub',
+    title: 'Weatherly',
+    summary: 'Multi-page weather dashboard consuming Open-Meteo API, Leaflet.js basemaps, and RainViewer live radar layers.',
     highlights: [
-      "Recorded episode concepts under Fayran Show / Fayran Talks.",
-      "Short-form teaser clips formatted for TikTok and Instagram reach.",
-      "Experimentation with AI-generated video and visual storytelling workflows.",
+      '24-hour SVG temperature & precipitation curve with °C/°F unit conversion.',
+      'Dynamic weather-reactive themes and persistent city preferences in localStorage.',
+      'Clean zero-framework Vanilla JS architecture pushed to GitHub.'
     ],
-    tags: ["Podcast", "Short-Form Video", "AI Media", "Content Production"],
-    links: [],
+    tags: ['HTML5', 'CSS3', 'Vanilla JS', 'Open-Meteo', 'Leaflet.js', 'RainViewer'],
+    link: 'https://github.com/israelkariuki11891-beep/WEATHERLY'
   },
+  dukatrack: {
+    badge: 'University Proposal',
+    title: 'DukaTrack',
+    summary: 'Offline-first credit ledger and dead-stock alert system designed for micro-retailers.',
+    highlights: [
+      'Tracks customer credit balances and overdue payments reliably.',
+      'Flags slow-moving inventory to free up working capital.',
+      'Prepared as a university IT project proposal.'
+    ],
+    tags: ['Offline-First', 'SQL', 'System Design', 'Retail Tech'],
+    link: 'https://github.com/israelkariuki11891-beep'
+  },
+  kikuyu: {
+    badge: 'In active development',
+    title: 'Kikuyu Trainer',
+    summary: 'Lightweight three-file web application supporting daily structured Kikuyu language practice.',
+    highlights: [
+      'Zero-dependency HTML, CSS, and JavaScript architecture.',
+      'Focused daily lesson flow with upgraded visual styling.'
+    ],
+    tags: ['HTML5', 'CSS3', 'Vanilla JS', 'EdTech'],
+    link: 'https://github.com/israelkariuki11891-beep'
+  }
 };
 
-/* =========================================
-   2. DOM References
-   ========================================= */
-const dom = {
-  mobileMenuBtn: document.getElementById("mobileMenuBtn"),
-  navLinks: document.querySelector(".nav-links"),
-  filterButtons: document.querySelectorAll(".filter-btn"),
-  projectCards: document.querySelectorAll(".project-card"),
-  openModalButtons: document.querySelectorAll("[data-open-modal]"),
-  spotlightCards: document.querySelectorAll(".spotlight-card"),
-  revealSections: document.querySelectorAll(".reveal"),
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  modal: document.getElementById("projectModal"),
-  modalClose: document.getElementById("modalClose"),
-  modalBadge: document.getElementById("modalBadge"),
-  modalTitle: document.getElementById("modalTitle"),
-  modalSummary: document.getElementById("modalSummary"),
-  modalHighlights: document.getElementById("modalHighlights"),
-  modalTags: document.getElementById("modalTags"),
-  modalActions: document.getElementById("modalActions"),
-};
+// Interactive hero request flow stepper
+const flowSteps = document.querySelectorAll('.flow-step');
+const flowEndpoint = document.getElementById('flowEndpoint');
+const flowStatus = document.getElementById('flowStatus');
+let currentStep = 0;
 
-/* =========================================
-   3. Mobile Menu Toggle
-   ========================================= */
-if (dom.mobileMenuBtn && dom.navLinks) {
-  dom.mobileMenuBtn.addEventListener("click", () => {
-    dom.navLinks.classList.toggle("open");
-  });
-
-  dom.navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      dom.navLinks.classList.remove("open");
-    });
-  });
+function setFlowStep(index) {
+  currentStep = index;
+  flowSteps.forEach((el, i) => el.classList.toggle('active', i === index));
+  flowEndpoint.textContent = FLOW_DATA[index].endpoint;
+  flowStatus.textContent = FLOW_DATA[index].status;
 }
 
-/* =========================================
-   4. Project Filter Tabs
-   ========================================= */
-dom.filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filter = btn.dataset.filter;
-
-    dom.filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    dom.projectCards.forEach((card) => {
-      const matches = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("hidden-card", !matches);
-    });
-  });
+flowSteps.forEach((btn) => {
+  btn.addEventListener('click', () => setFlowStep(Number(btn.dataset.step)));
 });
 
-/* =========================================
-   5. Interactive Case-Study Modal
-   ========================================= */
-function openProjectModal(projectKey) {
-  const project = PROJECTS[projectKey];
-  if (!project) return;
+setInterval(() => {
+  setFlowStep((currentStep + 1) % FLOW_DATA.length);
+}, 3200);
 
-  dom.modalBadge.textContent = project.badge;
-  dom.modalBadge.className = `project-badge ${project.badgeClass}`;
-  dom.modalTitle.textContent = project.title;
-  dom.modalSummary.textContent = project.summary;
+// Case study modal
+const modal = document.getElementById('caseModal');
+const modalClose = document.getElementById('modalClose');
 
-  dom.modalHighlights.innerHTML = "";
-  project.highlights.forEach((item) => {
-    const li = document.createElement("li");
+function openModal(key) {
+  const data = CASES[key];
+  if (!data) return;
+
+  document.getElementById('modalBadge').innerHTML = `<span class="green-dot"></span> ${data.badge}`;
+  document.getElementById('modalTitle').textContent = data.title;
+  document.getElementById('modalSummary').textContent = data.summary;
+
+  const list = document.getElementById('modalHighlights');
+  list.innerHTML = '';
+  data.highlights.forEach((item) => {
+    const li = document.createElement('li');
     li.textContent = item;
-    dom.modalHighlights.appendChild(li);
+    list.appendChild(li);
   });
 
-  dom.modalTags.innerHTML = "";
-  project.tags.forEach((tag) => {
-    const span = document.createElement("span");
+  const tags = document.getElementById('modalTags');
+  tags.innerHTML = '';
+  data.tags.forEach((tag) => {
+    const span = document.createElement('span');
     span.textContent = tag;
-    dom.modalTags.appendChild(span);
+    tags.appendChild(span);
   });
 
-  dom.modalActions.innerHTML = "";
-  project.links.forEach((link) => {
-    const a = document.createElement("a");
-    a.href = link.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.className = link.primary ? "btn-primary" : "btn-secondary";
-    a.textContent = link.label;
-    dom.modalActions.appendChild(a);
-  });
-
-  dom.modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
+  document.getElementById('modalLink').href = data.link;
+  modal.classList.remove('hidden');
 }
 
-function closeProjectModal() {
-  dom.modal.classList.add("hidden");
-  document.body.style.overflow = "";
-}
-
-dom.openModalButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    openProjectModal(btn.dataset.openModal);
-  });
+document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+  btn.addEventListener('click', () => openModal(btn.dataset.openModal));
 });
 
-dom.modalClose.addEventListener("click", closeProjectModal);
-
-dom.modal.addEventListener("click", (e) => {
-  if (e.target === dom.modal) closeProjectModal();
+modalClose.addEventListener('click', () => modal.classList.add('hidden'));
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.classList.add('hidden');
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') modal.classList.add('hidden');
 });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !dom.modal.classList.contains("hidden")) {
-    closeProjectModal();
+// Copy email & contact form mailto
+const feedback = document.getElementById('formFeedback');
+document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+  const email = 'israelkariuki11891@gmail.com';
+  try {
+    await navigator.clipboard.writeText(email);
+    feedback.textContent = `Copied: ${email}`;
+  } catch {
+    feedback.textContent = `Email: ${email}`;
   }
 });
 
-/* =========================================
-   6. Spotlight Mouse Tracking
-   ========================================= */
-dom.spotlightCards.forEach((card) => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-  });
-});
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('senderName').value.trim();
+  const company = document.getElementById('senderCompany').value.trim();
+  const email = document.getElementById('senderEmail').value.trim();
+  const type = document.getElementById('projectType').value;
+  const details = document.getElementById('projectDetails').value.trim();
 
-/* =========================================
-   7. Scroll Reveal Animations
-   ========================================= */
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
+  const subject = encodeURIComponent(`[${type}] Inquiry from ${name}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nCompany: ${company || 'N/A'}\nEmail: ${email}\nType: ${type}\n\n${details}`
   );
-
-  dom.revealSections.forEach((section) => observer.observe(section));
-} else {
-  dom.revealSections.forEach((section) => section.classList.add("visible"));
-}
+  window.location.href = `mailto:israelkariuki11891@gmail.com?subject=${subject}&body=${body}`;
+  feedback.textContent = 'Opening your email client...';
+});
